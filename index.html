@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-Only Modal Plugin</title>
+    <style>
+        /* 1. Basic Page Styling */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        /* 2. The Trigger Button */
+        .open-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .open-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* 3. The Modal Overlay (Hidden by default) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none; /* Allows clicking through when hidden */
+            transition: opacity 0.4s ease;
+            z-index: 1000;
+        }
+
+        /* 4. Show Modal using :target pseudo-class */
+        .modal-overlay:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 5. The Modal Box */
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateY(-20px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay:target .modal-box {
+            transform: translateY(0);
+        }
+
+        /* 6. Close Button */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            text-decoration: none;
+            color: #333;
+            line-height: 1;
+        }
+
+        h3 { margin-top: 0; color: #007bff; }
+        p { color: #555; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <a href="#myModal" class="open-btn">Launch Plugin</a>
+
+    <div id="myModal" class="modal-overlay">
+        <div class="modal-box">
+            <a href="#" class="close-btn">&times;</a>
+            <h3>Plugin Activated!</h3>
+            <p>This is a lightweight, CSS-only modal "plugin." It uses the <strong>:target</strong> selector to handle visibility, meaning it requires zero JavaScript to function.</p>
+            <p>You can use this for notifications, login prompts, or terms of service agreements.</p>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <a href="#" class="open-btn" style="background-color: #6c757d;">Dismiss</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
